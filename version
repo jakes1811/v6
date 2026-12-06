@@ -1,1 +1,2 @@
-git status --short
+dir /T:W Market_ticker\silver\stock_silver.py
+dir /T:W news_bronze\spark_jobs\bronze_news_delta_sink.py
