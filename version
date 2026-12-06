@@ -1,12 +1,267 @@
-# FinTel virtual environments
-.venv/
-.venv-*/
-.venv-stock/
-.venv-news/
-.venv-gold/
-.venv-dashboard/
+C:\Users\2000209445\Desktop\FinTel_V6_Final>findstr /n /i "venv" .gitignore
+2:.venv/
+3:venv/
+5:s_venv/
+6:stock_venv/
+7:gold_venv/
 
-git check-ignore -v .venv-stock/Lib/site-packages/
-git check-ignore -v .venv-news/Lib/site-packages/
-git check-ignore -v .venv-gold/Lib/site-packages/
-git check-ignore -v .venv-dashboard/Lib/site-packages/
+C:\Users\2000209445\Desktop\FinTel_V6_Final>git check-ignore -v .venv-stock/
+.gitignore:68:  .venv-stock/
+
+C:\Users\2000209445\Desktop\FinTel_V6_Final>
+C:\Users\2000209445\Desktop\FinTel_V6_Final>git check-ignore -v .venv-stock/Lib/site-packages/
+.gitignore:4:.venv-stock/       .venv-stock/Lib/site-packages/
+
+C:\Users\2000209445\Desktop\FinTel_V6_Final>git check-ignore -v .venv-news/Lib/site-packages/
+.gitignore:5:.venv-news/        .venv-news/Lib/site-packages/
+
+C:\Users\2000209445\Desktop\FinTel_V6_Final>git check-ignore -v .venv-gold/Lib/site-packages/
+.gitignore:6:.venv-gold/        .venv-gold/Lib/site-packages/
+
+C:\Users\2000209445\Desktop\FinTel_V6_Final>git check-ignore -v .venv-dashboard/Lib/site-packages/
+.gitignore:7:.venv-dashboard/   .venv-dashboard/Lib/site-packages/
+
+C:\Users\2000209445\Desktop\FinTel_V6_Final>git status
+On branch master
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        .gitignore
+        Appp.py
+        FINTEL_V6_RUN_GUIDE.md
+        Market_ticker/
+        V6_IMPLEMENTATION_STATUS.md
+        V6_PRE_RUN_FIXES.md
+        V6_UPGRADE_NOTES.md
+        common/
+        config/
+        dashboard/
+        data/
+        gitignore
+        gold/
+        main_v4.py
+        main_v6.py
+        new-streamlit.py
+        new_app.py
+        news_bronze/
+        requirements.txt
+        scripts_start_v6.ps1
+        silver_news/
+        v6/
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+C:\Users\2000209445\Desktop\FinTel_V6_Final>git add .
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Appp.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'FINTEL_V6_RUN_GUIDE.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Market_ticker/Explanation.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Market_ticker/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Market_ticker/dynamic_subscriptions.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Market_ticker/requirements.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Market_ticker/silver/stock_silver.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Market_ticker/stock_producer.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'V6_IMPLEMENTATION_STATUS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'V6_PRE_RUN_FIXES.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'V6_UPGRADE_NOTES.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'common/audit.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'common/durable_outbox.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'common/schemas.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'common/tables.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'config/database.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'config/settings.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'dashboard/README.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'dashboard/app.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'dashboard/dap.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'dashboard/data_loader.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'dashboard/diagonisis.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'dashboard/req.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'dashboard/stream.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'gold/README_V4.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'gold/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'gold/gold_job.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'gold/gold_job_v2.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'gold/gold_job_v3.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'gold/gold_job_v4.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'gold/gold_job_v6.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'gold/gold_storage.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'gold/news_normalizer.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'main_v4.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'main_v6.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'new-streamlit.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'new_app.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'news_bronze/config/companies.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'news_bronze/config/rss_sources.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'news_bronze/config/settings.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'news_bronze/consumers/news/news_consumer.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'news_bronze/producers/news/article_identity.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'news_bronze/producers/news/buffer_manager.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'news_bronze/producers/news/company_filter.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'news_bronze/producers/news/deduplicator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'news_bronze/producers/news/financial_filter.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'news_bronze/producers/news/kafka_publisher.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'news_bronze/producers/news/metrics.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'news_bronze/producers/news/news_producer.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'news_bronze/producers/news/news_state.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'news_bronze/producers/news/rss_fetcher.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'news_bronze/producers/news/rss_parser.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'news_bronze/spark_jobs/bronze_news_delta_sink.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'news_bronze/spark_jobs/bronze_news_sink.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'news_bronze/tests/check_rss_feed.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'news_bronze/tests/preview_rss_news.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'news_bronze/tests/test_article_identity.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'news_bronze/tests/test_buffer_manager.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'news_bronze/tests/test_company_filter.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'news_bronze/tests/test_deduplicator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'news_bronze/tests/test_financial_filter.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'news_bronze/tests/test_kafka_connection.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'news_bronze/tests/test_kafka_publisher.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'news_bronze/tests/test_metrics.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'news_bronze/tests/test_rss_parser.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'requirements.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts_start_v6.ps1', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'silver_news/config/company_aliases.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'silver_news/data/sample_bronze_news.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'silver_news/requirements.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'silver_news/src/checkpoint_manager.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'silver_news/src/clean_news.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'silver_news/src/create_sample_bronze.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'silver_news/src/deduplicate_news.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'silver_news/src/extract_tickers.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'silver_news/src/read_bronze.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'silver_news/src/run_silver_pipeline.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'silver_news/src/safe_output_writer.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'silver_news/src/sentiment_analysis.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'silver_news/src/sentiment_spark_test.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'silver_news/src/test_semantic_deduplication.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'silver_news/src/test_spark.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'silver_news/src/validate_news.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'silver_news/src/write_dead_letter.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'silver_news/src/write_silver_outputs.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'silver_news/tests/test_clean_news.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'silver_news/tests/test_sentiment_analysis.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'silver_news/tests/test_validate_news.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'v6/preflight.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'v6/search_service.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'v6/serving.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'v6/sql/001_v6_serving.sql', LF will be replaced by CRLF the next time Git touches it
+
+C:\Users\2000209445\Desktop\FinTel_V6_Final>git status
+On branch master
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+        new file:   .gitignore
+        new file:   Appp.py
+        new file:   FINTEL_V6_RUN_GUIDE.md
+        new file:   Market_ticker/Explanation.txt
+        new file:   Market_ticker/README.md
+        new file:   Market_ticker/dynamic_subscriptions.py
+        new file:   Market_ticker/requirements.txt
+        new file:   Market_ticker/security_master.csv
+        new file:   Market_ticker/silver/stock_silver.py
+        new file:   Market_ticker/stock_producer.py
+        new file:   V6_IMPLEMENTATION_STATUS.md
+        new file:   V6_PRE_RUN_FIXES.md
+        new file:   V6_UPGRADE_NOTES.md
+        new file:   common/__init__.py
+        new file:   common/audit.py
+        new file:   common/durable_outbox.py
+        new file:   common/schemas.py
+        new file:   common/tables.py
+        new file:   config/__init__.py
+        new file:   config/database.py
+        new file:   config/settings.py
+        new file:   dashboard/3.2
+        new file:   dashboard/README.txt
+        new file:   dashboard/app.py
+        new file:   dashboard/dap.py
+        new file:   dashboard/data_loader.py
+        new file:   dashboard/diagonisis.py
+        new file:   dashboard/req.txt
+        new file:   dashboard/stream.py
+        new file:   data/outbox/stock/stock_ticks.pending.jsonl
+        new file:   gitignore
+        new file:   gold/README_V4.md
+        new file:   gold/__init__.py
+        new file:   gold/gold_job.py
+        new file:   gold/gold_job_v2.py
+        new file:   gold/gold_job_v3.py
+        new file:   gold/gold_job_v4.py
+        new file:   gold/gold_job_v6.py
+        new file:   gold/gold_storage.py
+        new file:   gold/news_normalizer.py
+        new file:   main_v4.py
+        new file:   main_v6.py
+        new file:   new-streamlit.py
+        new file:   new_app.py
+        new file:   news_bronze/config/__init__.py
+        new file:   news_bronze/config/companies.py
+        new file:   news_bronze/config/rss_sources.py
+        new file:   news_bronze/config/settings.py
+        new file:   news_bronze/consumers/__init__.py
+        new file:   news_bronze/consumers/news/__init__.py
+        new file:   news_bronze/consumers/news/news_consumer.py
+        new file:   news_bronze/producers/__init__.py
+        new file:   news_bronze/producers/news/__init__.py
+        new file:   news_bronze/producers/news/article_identity.py
+        new file:   news_bronze/producers/news/buffer_manager.py
+        new file:   news_bronze/producers/news/company_filter.py
+        new file:   news_bronze/producers/news/deduplicator.py
+        new file:   news_bronze/producers/news/financial_filter.py
+        new file:   news_bronze/producers/news/kafka_publisher.py
+        new file:   news_bronze/producers/news/metrics.py
+        new file:   news_bronze/producers/news/news_producer.py
+        new file:   news_bronze/producers/news/news_state.py
+        new file:   news_bronze/producers/news/rss_fetcher.py
+        new file:   news_bronze/producers/news/rss_parser.py
+        new file:   news_bronze/spark_jobs/bronze_news_delta_sink.py
+        new file:   news_bronze/spark_jobs/bronze_news_sink.py
+        new file:   news_bronze/tests/check_rss_feed.py
+        new file:   news_bronze/tests/preview_rss_news.py
+        new file:   news_bronze/tests/test_article_identity.py
+        new file:   news_bronze/tests/test_bronze_sink.py
+        new file:   news_bronze/tests/test_buffer_manager.py
+        new file:   news_bronze/tests/test_company_filter.py
+        new file:   news_bronze/tests/test_deduplicator.py
+        new file:   news_bronze/tests/test_financial_filter.py
+        new file:   news_bronze/tests/test_kafka_connection.py
+        new file:   news_bronze/tests/test_kafka_publisher.py
+        new file:   news_bronze/tests/test_metrics.py
+        new file:   news_bronze/tests/test_rss_fetcher.py
+        new file:   news_bronze/tests/test_rss_parser.py
+        new file:   requirements.txt
+        new file:   scripts_start_v6.ps1
+        new file:   silver_news/config/company_aliases.json
+        new file:   silver_news/data/sample_bronze_news.json
+        new file:   silver_news/requirements.txt
+        new file:   silver_news/src/checkpoint_manager.py
+        new file:   silver_news/src/clean_news.py
+        new file:   silver_news/src/create_sample_bronze.py
+        new file:   silver_news/src/deduplicate_news.py
+        new file:   silver_news/src/extract_tickers.py
+        new file:   silver_news/src/read_bronze.py
+        new file:   silver_news/src/run_silver_pipeline.py
+        new file:   silver_news/src/safe_output_writer.py
+        new file:   silver_news/src/sentiment_analysis.py
+        new file:   silver_news/src/sentiment_spark_test.py
+        new file:   silver_news/src/test_semantic_deduplication.py
+        new file:   silver_news/src/test_spark.py
+        new file:   silver_news/src/validate_news.py
+        new file:   silver_news/src/write_dead_letter.py
+        new file:   silver_news/src/write_silver_outputs.py
+        new file:   silver_news/tests/test_clean_news.py
+        new file:   silver_news/tests/test_delta_ingestion.py
+        new file:   silver_news/tests/test_sentiment_analysis.py
+        new file:   silver_news/tests/test_validate_news.py
+        new file:   v6/preflight.py
+        new file:   v6/search_service.py
+        new file:   v6/serving.py
+        new file:   v6/sql/001_v6_serving.sql
+
+
+C:\Users\2000209445\Desktop\FinTel_V6_Final>
