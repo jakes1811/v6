@@ -8,10 +8,13 @@ git push -u origin main
 
 
 git rm -r --cached --ignore-unmatch .venv-stock .venv-news .venv-gold .venv-dashboard
-git check-ignore -v .venv-stock/Lib/site-packages/pyspark/__init__.py
-git check-ignore -v .venv-news/Lib/site-packages/pyspark/__init__.py
-git check-ignore -v .venv-gold/Lib/site-packages/pyspark/__init__.py
-git check-ignore -v .venv-dashboard/Lib/site-packages/pyspark/__init__.py
+git check-ignore -v .venv-stock/Lib/site-packages/
+git check-ignore -v .venv-news/Lib/site-packages/
+git check-ignore -v .venv-gold/Lib/site-packages/
+git check-ignore -v .venv-dashboard/Lib/site-packages/
+
+
+git rm -r --cached --ignore-unmatch .venv-stock .venv-news .venv-gold .venv-dashboard
 
 
 # All Python virtual environments
