@@ -1,8 +1,1 @@
-C:\Users\2000209445\Desktop\FinTel_V6_Final>findstr /s /n /i "spark-sql-kafka-0-10" *.py *.bat *.cmd *.txt
-.venv-gold\Lib\site-packages\delta\pip_utils.py:46:        my_packages = ["org.apache.spark:spark-sql-kafka-0-10_2.12:x.y.z"]
-.venv-news\Lib\site-packages\delta\pip_utils.py:46:        my_packages = ["org.apache.spark:spark-sql-kafka-0-10_2.12:x.y.z"]
-.venv-stock\Lib\site-packages\delta\pip_utils.py:46:        my_packages = ["org.apache.spark:spark-sql-kafka-0-10_2.12:x.y.z"]
-Market_ticker\silver\stock_silver.py:139:            "org.apache.spark:spark-sql-kafka-0-10_2.13:4.1.1"
-news_bronze\spark_jobs\bronze_news_delta_sink.py:25:      extra_packages=['org.apache.spark:spark-sql-kafka-0-10_2.13:4.1.1']).getOrCreate(); spark.sparkContext.setLogLevel('WARN')
-
-C:\Users\2000209445\Desktop\FinTel_V6_Final>
+powershell -NoProfile -Command "Get-Content 'Market_ticker\silver\stock_silver.py' | Select-Object -Skip 125 -First 35; Write-Output '--- NEWS BRONZE ---'; Get-Content 'news_bronze\spark_jobs\bronze_news_delta_sink.py' | Select-Object -First 40"
