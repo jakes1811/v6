@@ -1,54 +1,11 @@
-git init
-git add .
-git status
-git commit -m "Initial commit - FinTel V6"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-git push -u origin main
+C:\Users\2000209445\Desktop\FinTel_V6_Final>findstr /n /i "venv" .gitignore
+2:.venv/
+3:venv/
+5:s_venv/
+6:stock_venv/
+7:gold_venv/
 
-
-git rm -r --cached --ignore-unmatch .venv-stock .venv-news .venv-gold .venv-dashboard
-git check-ignore -v .venv-stock/Lib/site-packages/
-git check-ignore -v .venv-news/Lib/site-packages/
-git check-ignore -v .venv-gold/Lib/site-packages/
-git check-ignore -v .venv-dashboard/Lib/site-packages/
-
-
-git rm -r --cached --ignore-unmatch .venv-stock .venv-news .venv-gold .venv-dashboard
-C:\Users\2000209445\Desktop\FinTel_V6_Final>git status
-On branch master
-
-No commits yet
-
-Untracked files:
-  (use "git add <file>..." to include in what will be committed)
-        .gitignore
-        .venv-dashboard/
-        .venv-gold/
-        .venv-news/
-        .venv-stock/
-        Appp.py
-        FINTEL_V6_RUN_GUIDE.md
-        Market_ticker/
-        V6_IMPLEMENTATION_STATUS.md
-        V6_PRE_RUN_FIXES.md
-        V6_UPGRADE_NOTES.md
-        common/
-        config/
-        dashboard/
-        data/
-        gitignore
-        gold/
-        main_v4.py
-        main_v6.py
-        new-streamlit.py
-        new_app.py
-        news_bronze/
-        requirements.txt
-        scripts_start_v6.ps1
-        silver_news/
-        v6/
-
-nothing added to commit but untracked files present (use "git add" to track)
+C:\Users\2000209445\Desktop\FinTel_V6_Final>git check-ignore -v .venv-stock/
+.gitignore:68:  .venv-stock/
 
 C:\Users\2000209445\Desktop\FinTel_V6_Final>
