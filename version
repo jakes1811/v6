@@ -1,5 +1,17 @@
-python --version
-.venv-stock\Scripts\python.exe --version
-.venv-news\Scripts\python.exe --version
-.venv-gold\Scripts\python.exe --version
-.venv-dashboard\Scripts\python.exe --version
+C:\Users\2000209445\Desktop\FinTel_V6_Final>c:\Users\2000209445\Desktop\FinTel_V6_Final\.venv-dashboard\Scripts\activate.bat
+
+(.venv-dashboard) C:\Users\2000209445\Desktop\FinTel_V6_Final>deactivate .
+C:\Users\2000209445\Desktop\FinTel_V6_Final>python --version
+Python 3.14.7
+
+C:\Users\2000209445\Desktop\FinTel_V6_Final>.venv-stock\Scripts\python.exe --version
+Python 3.12.2
+
+C:\Users\2000209445\Desktop\FinTel_V6_Final>.venv-news\Scripts\python.exe --version
+Python 3.12.2
+
+C:\Users\2000209445\Desktop\FinTel_V6_Final>.venv-gold\Scripts\python.exe --version
+Python 3.12.2
+
+C:\Users\2000209445\Desktop\FinTel_V6_Final>.venv-dashboard\Scripts\python.exe --version
+Python 3.12.2
