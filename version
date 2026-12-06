@@ -1,14 +1,12 @@
-echo data/outbox/>> .gitignore
-echo gitignore>> .gitignore
-git add .gitignore
-git rm --cached --ignore-unmatch data/outbox/stock/stock_ticks.pending.jsonl
-git rm --cached --ignore-unmatch gitignore
+C:\Users\2000209445\Desktop\FinTel_V6_Final>git push -u origin main
+remote: Repository not found.
+fatal: repository 'https://github.com/YOUR_jakes1811/Fintel_v6_final.git/' not found
 
-git add .
-git status
+C:\Users\2000209445\Desktop\FinTel_V6_Final>git remote add origin https://github.com/jakes1811/Fintel_v6_final.git     
+error: remote origin already exists.
 
-git commit -m "Initial commit - FinTel V6"
+C:\Users\2000209445\Desktop\FinTel_V6_Final>git push -u origin main
+remote: Repository not found.
+fatal: repository 'https://github.com/YOUR_jakes1811/Fintel_v6_final.git/' not found
 
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-git push -u origin main
+C:\Users\2000209445\Desktop\FinTel_V6_Final>
