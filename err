@@ -1,255 +1,47 @@
-I’ll perform a read-only investigation and won’t restart, edit, install, or delete anything. I’ll first verify process state and trace the exact Spark/source configurations and checkpoint evidence.
+Implement a minimal, targeted fix for the confirmed FinTel V6 News Silver Delta ingestion bug.
 
-Ran terminal command: Get-CimInstance Win32_Process | Where-Object { $_.Name -in @('java.exe','python.exe') } | Where-Object { $_.CommandLine -match 'stock_silver|stock_producer|bronze_news_delta_sink|run_silver_pipeline|main_v6|streamlit|kafka.Kafka' } | Select-Object ProcessId,Name,CommandLine | Format-Table -Wrap
+CONFIRMED ISSUE:
+In silver_news/src/run_silver_pipeline.py, the continuous processing loop discovers only legacy Parquet files using:
 
-Searched for regex `news_delta|bronze|readStream|read_parquet|delta` (`**/silver_news/src/run_silver_pipeline.py`), 34 results
+pending_files = [Path(p) for p in sorted(BRONZE_PATH.glob("*.parquet"))]
 
-Searched for regex `news_delta|delta|writeStream|checkpoint|Kafka|kafka` (`**/news_bronze/spark_jobs/bronze_news_delta_sink.py`), 24 results
+However, V6 News Bronze writes to news_bronze/data/bronze/news_delta, and the Delta reader already exists in silver_news/src/read_bronze.py.
 
-Read [](file:///c%3A/Users/2000209445/Desktop/FinTel_V6_Final/Market_ticker/silver/checkpoints/stock_silver_v2)
+REQUIREMENTS:
 
-Read [](file:///c%3A/Users/2000209445/Desktop/FinTel_V6_Final/news_bronze/data/bronze)
+1. When FINTEL_NEWS_BRONZE_FORMAT=delta:
+   - Discover new committed Delta versions from the configured Delta Bronze path.
+   - Trigger Silver processing when a new Delta commit is available.
+   - Read the Delta table using the existing Delta reader.
+   - Ensure already processed records are not duplicated.
+   - Ensure the loop does not repeatedly process the same Delta version.
 
-Read skill [python-fact-grounded-coding](file:///c%3A/Users/2000209445/.vscode/extensions/ms-python.vscode-pylance-2026.4.1/skills/python-fact-grounded-coding/SKILL.md?vscodeLinkType%3Dskill)
+2. When the format is parquet:
+   - Preserve the existing legacy Parquet processing behaviour.
 
-Searched for regex `BRONZE_PATH|new_news_update|news_delta|read_delta|read.format` (`**/silver_news/src/read_bronze.py`), 7 results
+3. Preserve:
+   - Existing MiniLM semantic deduplication.
+   - Existing FinBERT sentiment classification.
+   - Existing output paths and schema.
+   - Existing checkpoints and processed article ID tracking.
+   - Existing error handling and dead-letter handling.
 
-Read [](file:///c%3A/Users/2000209445/Desktop/FinTel_V6_Final/news_bronze/data/checkpoints/news_bronze_delta_v6/commits)
+4. Do not delete, reset, or overwrite any checkpoint or existing data.
 
-Read [](file:///c%3A/Users/2000209445/AppData/Roaming/Code/User/workspaceStorage/ab954b0c9efc60a6ba9642f7b8c0e6a4/GitHub.copilot-chat/chat-session-resources/9470dfbc-ec74-4d6d-ba29-3c9da2a0546d/call_yJaX05bWp1wnhKupICKaaezh__vscode-1796572788002/content.txt#210-210), lines 210 to 330
+5. Do not modify Kafka, Stock Silver, News Producer, Gold V6, PostgreSQL schema, or dashboard.
 
-Read [](file:///c%3A/Users/2000209445/Desktop/FinTel_V6_Final/news_bronze/spark_jobs/bronze_news_delta_sink.py)
+6. Add appropriate logging:
+   - Detected Delta version.
+   - Number of new records read.
+   - Number processed.
+   - Number deduplicated.
+   - Number written to Silver.
+   - Processing failures.
 
-Read [](file:///c%3A/Users/2000209445/Desktop/FinTel_V6_Final/silver_news/src/read_bronze.py)
+7. Add tests for:
+   - New Delta commit detection.
+   - No repeated processing of the same commit.
+   - Empty Delta commits.
+   - Restart recovery without duplicate processing.
 
-Checked terminal output
-
-The source trace confirms a likely mismatch: Stock and News both use Spark 4.1.1 Kafka connector 4.1.1 while the broker is Kafka 4.4.0. I’m now checking Delta commit progression and the complete News Bronze executor NPE to distinguish warning from termination.
-
-Ran terminal command: Get-CimInstance Win32_Process | Where-Object { $_.Name -eq 'python.exe' -and $_.CommandLine -match 'bronze_news_delta_sink|run_silver_pipeline|stock_silver|main_v6|news_producer|stock_producer' } | Select-Object ProcessId,Name,CommandLine | Format-Table -Wrap
-
-Ran terminal command: Get-ChildItem 'C:\Users\2000209445\Desktop\FinTel_V6_Final\news_bronze\data\bronze\news_delta\_delta_log' -File | Sort-Object Name | Select-Object -Last 10 Name,Length,LastWriteTime | Format-Table -AutoSize
-
-Ran terminal command: Get-ChildItem 'C:\Users\2000209445\Desktop\FinTel_V6_Final\Market_ticker\silver\checkpoints\stock_silver_v2' -Recurse -Force -File | Select-Object FullName,Length,LastWriteTime | Sort-Object FullName | Format-Table -AutoSize
-
-Ran terminal command: Get-Item 'C:\Users\2000209445\Desktop\FinTel_V6_Final\news_bronze\data\bronze\news_delta'; Get-ChildItem 'C:\Users\2000209445\Desktop\FinTel_V6_Final\news_bronze\data\bronze\news_delta' -Recurse -Force -File | Sort-Object LastWriteTime -Descending | Select-Object -First 15 FullName,Length,LastWriteTime | Format-Table -AutoSize
-
-Read [](file:///c%3A/Users/2000209445/Desktop/FinTel_V6_Final/news_bronze/data/bronze/news_delta/_delta_log)
-
-Read [](file:///c%3A/Users/2000209445/AppData/Roaming/Code/User/workspaceStorage/ab954b0c9efc60a6ba9642f7b8c0e6a4/GitHub.copilot-chat/chat-session-resources/9470dfbc-ec74-4d6d-ba29-3c9da2a0546d/call_9SchYoVwoG8Gk9gqQoNhIJwh__vscode-1796572788023/content.txt)
-
-Ran terminal command: Get-ChildItem 'C:\Users\2000209445\Desktop\FinTel_V6_Final\news_bronze\data\bronze\news_delta\_delta_log' -Filter '*.json' -File | Sort-Object Name -Descending | Select-Object -First 3 Name,Length,LastWriteTime | Format-Table -AutoSize
-
-Ran terminal command: Get-ChildItem 'C:\Users\2000209445\Desktop\FinTel_V6_Final\news_bronze\data\bronze\news_delta' -Recurse -Force -File | Where-Object { $_.FullName -notmatch '\.crc$|\\\.crc' } | Sort-Object LastWriteTime -Descending | Select-Object -First 20 FullName,Length,LastWriteTime | Format-Table -AutoSize
-
-Ran terminal command: Get-ChildItem 'C:\Users\2000209445\Desktop\FinTel_V6_Final\Market_ticker\silver\checkpoints\stock_silver_v2' -Recurse -Force -File | Sort-Object LastWriteTime -Descending | Select-Object -First 30 FullName,Length,LastWriteTime | Format-Table -AutoSize
-
-Read [](file:///c%3A/Users/2000209445/Desktop/FinTel_V6_Final/silver_news/src/run_silver_pipeline.py#310-310), lines 310 to 355
-
-Read [](file:///c%3A/Users/2000209445/AppData/Roaming/Code/User/workspaceStorage/ab954b0c9efc60a6ba9642f7b8c0e6a4/GitHub.copilot-chat/chat-session-resources/9470dfbc-ec74-4d6d-ba29-3c9da2a0546d/call_PxeMS9MaBR9dJDwUsoUqrHbI__vscode-1796572788032/content.txt#1-1), lines 1 to 80
-
-One important discrepancy is visible: `run_silver_pipeline` appears to poll the legacy Parquet folder even when Delta mode is selected. I’m reading the loop and startup path exactly to confirm whether Delta discovery ever runs.
-
-Ran terminal command: Get-Process python | Where-Object { $_.Id -in 18448,8676,16832,29408,2208,3640 } | Select-Object Id,ProcessName,CPU,StartTime,MainWindowTitle | Format-Table -AutoSize
-
-Ran terminal command: Get-ChildItem 'C:\Users\2000209445\Desktop\FinTel_V6_Final\news_bronze\data\checkpoints\news_bronze_delta_v6' -Recurse -Force -File | Sort-Object LastWriteTime -Descending | Select-Object -First 20 FullName,Length,LastWriteTime | Format-Table -AutoSize
-
-Read [](file:///c%3A/Users/2000209445/Desktop/FinTel_V6_Final/silver_news/src/run_silver_pipeline.py#100-100), lines 100 to 275
-
-Read [](file:///c%3A/Users/2000209445/Desktop/FinTel_V6_Final/silver_news/src/run_silver_pipeline.py#300-300), lines 300 to 370
-
-Searched for regex `process_one_batch\(` (`**/silver_news/src/run_silver_pipeline.py`), 3 results
-
-Read [](file:///c%3A/Users/2000209445/Desktop/FinTel_V6_Final/silver_news/data)
-
-Ran terminal command: Get-ChildItem 'C:\Users\2000209445\Desktop\FinTel_V6_Final\news_bronze\data\checkpoints\news_bronze_delta_v6' -Recurse -Force -File | Sort-Object LastWriteTime -Descending | Select-Object -First 12 FullName,Length,LastWriteTime | Format-Table -AutoSize
-
-Ran terminal command: Get-ChildItem 'C:\Users\2000209445\Desktop\FinTel_V6_Final\Market_ticker\silver\checkpoints\stock_silver_v2' -Recurse -Force -File | Sort-Object LastWriteTime -Descending | Select-Object -First 12 FullName,Length,LastWriteTime | Format-Table -AutoSize
-
-Read [](file:///c%3A/Users/2000209445/Desktop/FinTel_V6_Final/Market_ticker/silver/stock_silver.py#35-35), lines 35 to 55
-
-Read [](file:///c%3A/Users/2000209445/Desktop/FinTel_V6_Final/Market_ticker/silver/stock_silver.py#120-120), lines 120 to 170
-
-Read [](file:///c%3A/Users/2000209445/Desktop/FinTel_V6_Final/Market_ticker/silver/stock_silver.py#460-460), lines 460 to 515
-
-Read [](file:///c%3A/Users/2000209445/Desktop/FinTel_V6_Final/news_bronze/data/bronze/news_delta/_delta_log/00000000000000000001.json)
-
-Completed: *Diagnose startup errors* (6/6)
-
-## 1. Stock Silver
-
-### Exact exception
-```text
-java.lang.NullPointerException:
-Cannot invoke "scala.collection.IterableOps.map(scala.Function1)"
-because the return value of "scala.Option.get()" is null
-
-KafkaMicroBatchStream$.metrics(KafkaMicroBatchStream.scala:520)
-KafkaMicroBatchStream.metrics(KafkaMicroBatchStream.scala:363)
-ProgressContext.extractSourceProgress(ProgressReporter.scala:379)
-```
-
-This resulted in:
-
-```text
-pyspark.errors.exceptions.captured.StreamingQueryException:
-[STREAM_FAILED] ... terminated with exception: ...
-```
-
-The final status was:
-
-- Micro-batch 379 completed successfully.
-- It wrote 2,000 valid records.
-- Committed Kafka offset: `773392`
-- Available Kafka offset: `775392`
-- Spark then terminated while generating stream progress metrics.
-
-Relevant source:
-
-- Spark/Kafka setup: `Market_ticker/silver/stock_silver.py:139`
-- Kafka source options: `Market_ticker/silver/stock_silver.py:155-183`
-- Checkpoint location: `Market_ticker/silver/stock_silver.py:499-500`
-- Await termination: `Market_ticker/silver/stock_silver.py:515`
-
-Configuration:
-
-- Spark: `4.1.1`
-- Kafka SQL connector: `4.1.1`
-- Broker: Kafka `4.4.0`
-- Kafka topic: `stock-prices`
-- Starting offsets: `latest`
-- Maximum offsets: `2000`
-- Trigger: configured in `TRIGGER_INTERVAL`
-- Checkpoint: stock_silver_v2
-
-### Root-cause hypothesis
-The batch processing itself succeeded. The failure occurred afterward in Spark’s Kafka metrics collection:
-
-```text
-KafkaMicroBatchStream.metrics
-ProgressContext.finishTrigger
-```
-
-The strongest hypotheses are:
-
-1. A Spark 4.1.1 Kafka metrics bug involving a missing internal `Option`.
-2. An incompatibility or lifecycle mismatch between Spark/Kafka connector `4.1.1`, Kafka clients `3.9.1`, and broker `4.4.0`.
-3. A high-throughput Windows/Java race affecting stream metrics or available-offset reporting.
-
-It is not yet proved which of these is the root cause.
-
-### Checkpoint safety
-The checkpoint was not deleted and appears internally consistent:
-
-- The batch processed offsets through `775392`.
-- The checkpoint records the successful committed offset as `773392` in the captured terminal exception.
-- This is evidence that the batch/checkpoint state existed while metrics failed.
-
-Safest recovery is to restart only Stock Silver after approval, retaining the existing `stock_silver_v2` checkpoint. It should resume from the committed offset rather than replaying or deleting data.
-
-## 2. News Bronze Delta
-
-### Process state
-Alive:
-
-- News Bronze Python PID: `18448`
-- News Bronze Java worker PID: `8676`
-
-The process has not reported `STREAM_FAILED` or `Spark session stopped`.
-
-### Executor exception
-```text
-java.lang.NullPointerException:
-Cannot invoke "org.apache.spark.storage.BlockManagerId.executorId()"
-because "idWithoutTopologyInfo" is null
-```
-
-Stack origin:
-
-```text
-BlockManagerMasterEndpoint.scala:696
-BlockManagerMasterEndpoint$$register
-BlockManagerMasterEndpoint.scala:141
-Rpc.netty.Inbox.process
-```
-
-The accompanying warning was:
-
-```text
-SparkException: Exception thrown in awaitResult
-Issue communicating with driver in heartbeater
-```
-
-It occurred twice around `22:07:18` and `22:07:28`.
-
-### Delta commits
-No new commit is present after the sink restarted.
-
-Latest observed Delta commit:
-
-- Commit: version `1`
-- Timestamp: approximately `20:20:25`
-- Engine: Spark `4.1.1`, Delta `4.3.1`
-- Rows: `9`
-- Recorded offsets: `10–18`
-
-Relevant configuration:
-
-- Delta sink: `news_bronze/spark_jobs/bronze_news_delta_sink.py:16`
-- Checkpoint: `news_bronze/spark_jobs/bronze_news_delta_sink.py:17`
-- Kafka connector: `news_bronze/spark_jobs/bronze_news_delta_sink.py:24-25`
-- Streaming write: `news_bronze/spark_jobs/bronze_news_delta_sink.py:32-33`
-
-The process was started around `22:07:06`, while the latest commit remained at `20:20:25`. Therefore, no definite new Delta commit has occurred during this investigation.
-
-### Classification
-This appears to be a local Spark BlockManager/heartbeat warning, not proven to have terminated the News Bronze streaming query.
-
-The process and sink remain alive, and no `STREAM_FAILED`, `StreamingQueryException`, or `Spark session stopped` message is present.
-
-### Root-cause hypothesis
-Possible Windows/local-Spark driver-executor registration issue, possibly connected to:
-
-- `local[2]`
-- Concurrent local Spark sessions
-- BlockManager topology metadata changing during heartbeats
-- Spark/Java process shutdown or resource pressure
-
-This is not sufficient to prove a Kafka or Delta defect.
-
-## 3. News Silver input path
-
-Despite the legacy loop text, Delta mode is the real configuration:
-
-- `FINTEL_NEWS_BRONZE_FORMAT=delta`
-- `USE_DELTA_BRONZE` is set in `silver_news/src/read_bronze.py:37-38`
-- Delta source path: news_delta
-- Legacy Parquet path: `news_bronze/shared_data/bronze/new_news_update`
-
-The actual Delta read occurs at `silver_news/src/read_bronze.py:105`:
-
-```python
-raw = spark.read.format("delta").load(str(BRONZE_DELTA_PATH))
-```
-
-However, the continuous loop in `run_silver_pipeline.py:349-355` only discovers legacy `*.parquet` files:
-
-```python
-pending_files = [
-    Path(p) for p in sorted(BRONZE_PATH.glob("*.parquet"))
-]
-```
-
-It does not poll Delta versions.
-
-### Result
-The News Silver process is alive and loaded its checkpoint and models, but in continuous Delta mode it is not scheduled to call `process_one_batch()` for a new Delta commit unless a matching legacy Parquet file appears.
-
-Safest proposed fix, awaiting approval:
-
-- Make the continuous loop monitor `discover_new_files(spark)` or the Delta version marker instead of `BRONZE_PATH.glob("*.parquet")`.
-- Preserve the existing checkpoints and Delta table.
-- Retain the same Spark and data locations.
-- Restart only after approving the fix.
-
-No code, dependencies, checkpoints, Kafka storage, PostgreSQL settings, or data were modified during this investigation.
+Before editing, explain the proposed code changes. Then implement only this fix and run the relevant tests. Do not restart any running services. Show me the changed files and test results.
