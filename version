@@ -1,4 +1,11 @@
-.venv-stock\Scripts\python.exe -c "import pyspark,delta; print('Stock:',pyspark.__version__,delta.__version__)"
-.venv-news\Scripts\python.exe -c "import pyspark,delta; print('News:',pyspark.__version__,delta.__version__)"
-.venv-gold\Scripts\python.exe -c "import pyspark,delta; print('Gold:',pyspark.__version__,delta.__version__)"
-.venv-dashboard\Scripts\python.exe -m pip check
+C:\Users\2000209445\Desktop\FinTel_V6_Final>.venv-stock\Scripts\python.exe -c "import pyspark,delta; print('Stock:',pyspark.__version__,delta.__version__)"
+Stock: 4.1.1 4.3.0
+
+C:\Users\2000209445\Desktop\FinTel_V6_Final>.venv-news\Scripts\python.exe -c "import pyspark,delta; print('News:',pyspark.__version__,delta.__version__)"
+News: 4.1.1 4.3.0
+
+C:\Users\2000209445\Desktop\FinTel_V6_Final>.venv-gold\Scripts\python.exe -c "import pyspark,delta; print('Gold:',pyspark.__version__,delta.__version__)"
+Gold: 4.1.1 4.3.0
+
+C:\Users\2000209445\Desktop\FinTel_V6_Final>.venv-dashboard\Scripts\python.exe -m pip check
+No broken requirements found.
