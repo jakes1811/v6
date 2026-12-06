@@ -1,3 +1,13 @@
+C:\Users\2000209445\Desktop\FinTel_V6_Final>dir /T:W Market_ticker\silver\stock_silver.py
+ Volume in drive C has no label.
+ Volume Serial Number is 8EFC-765E
+
+ Directory of C:\Users\2000209445\Desktop\FinTel_V6_Final\Market_ticker\silver
+
+06-12-2026  19:53            13,449 stock_silver.py
+               1 File(s)         13,449 bytes
+               0 Dir(s)  343,941,541,888 bytes free
+
 C:\Users\2000209445\Desktop\FinTel_V6_Final>dir /T:W news_bronze\spark_jobs\bronze_news_delta_sink.py
  Volume in drive C has no label.
  Volume Serial Number is 8EFC-765E
