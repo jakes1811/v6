@@ -1,47 +1,228 @@
+FINTEL V6 - COMPLETE WINDOWS COMMAND SHEET
+==========================================
 
-(.venv-stock) C:\Users\2000209445\Desktop\FinTel_V6_Final>python --version  
-Python 3.14.7
+IMPORTANT
+---------
+1. Run these commands from CMD (Command Prompt), unless stated otherwise.
+2. Project folder:
+   C:\Users\2000209445\Desktop\FinTel_V6_Final
+3. Kafka folder:
+   C:\kafka_2.13-4.4.0
+4. All four virtual environments must use Python 3.12.
+5. Do NOT format Kafka storage or delete Kafka data, Delta outputs, or checkpoints.
+6. Use the V6 News Bronze Delta sink and main_v6.py, not the legacy Parquet
+   News Bronze consumer or main_v4.py.
+7. Dependency conflict: pyspark==4.3.0 conflicts with delta-spark==4.3.1.
+   Check all requirements files and change every pyspark==4.3.0 declaration
+   to pyspark==4.1.1, retaining delta-spark==4.3.1, before installing.
+   Do not bypass the conflict with --no-deps.
 
-(.venv-stock) C:\Users\2000209445\Desktop\FinTel_V6_Final>deactivate .
-C:\Users\2000209445\Desktop\FinTel_V6_Final>rm -rf .venv-stock
-'rm' is not recognized as an internal or external command,
-operable program or batch file.
+------------------------------------------------------------
+A. CHECK PYTHON 3.12
+------------------------------------------------------------
 
-C:\Users\2000209445\Desktop\FinTel_V6_Final>rmdir /s /q .venv-stock
+py -0p
+py -3.12 --version
 
-C:\Users\2000209445\Desktop\FinTel_V6_Final>py -3.12 -m venv .venv-stock  
+Expected: Python 3.12.x
 
-C:\Users\2000209445\Desktop\FinTel_V6_Final>.\.venv-stock\Scripts\Activate
+------------------------------------------------------------
+B. CREATE ALL FOUR VIRTUAL ENVIRONMENTS
+------------------------------------------------------------
 
-(.venv-stock) C:\Users\2000209445\Desktop\FinTel_V6_Final>pip install -r Market_ticker\requirements.txt
-Collecting kafka-python (from -r Market_ticker\requirements.txt (line 1))
-  Using cached kafka_python-3.0.13-py3-none-any.whl.metadata (11 kB)
-Collecting requests (from -r Market_ticker\requirements.txt (line 2))
-  Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
-Collecting truststore (from -r Market_ticker\requirements.txt (line 3))
-  Using cached truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
-Collecting pyspark==4.3.0 (from -r Market_ticker\requirements.txt (line 4))
-  Using cached pyspark-4.3.0-py2.py3-none-any.whl
-Collecting delta-spark==4.3.1 (from -r Market_ticker\requirements.txt (line 5))
-  Using cached delta_spark-4.3.1-py3-none-any.whl.metadata (2.2 kB)
-Collecting python-dotenv (from -r Market_ticker\requirements.txt (line 7))
-  Using cached python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
-Collecting psycopg<4,>=3.2 (from psycopg[binary]<4,>=3.2->-r Market_ticker\requirements.txt (line 8))
-  Using cached psycopg-3.3.9-py3-none-any.whl.metadata (4.4 kB)
-Collecting py4j<0.10.9.10,>=0.10.9.7 (from pyspark==4.3.0->-r Market_ticker\requirements.txt (line 4))
-  Using cached py4j-0.10.9.9-py2.py3-none-any.whl.metadata (1.3 kB)
-INFO: pip is looking at multiple versions of delta-spark to determine which version is compatible with other requirements. This could take a while.
-ERROR: Cannot install -r Market_ticker\requirements.txt (line 5) and pyspark==4.3.0 because these package versions have conflicting dependencies.
+cd /d C:\Users\2000209445\Desktop\FinTel_V6_Final
 
-The conflict is caused by:
-    The user requested pyspark==4.3.0
-    delta-spark 4.3.1 depends on pyspark<=4.1.1 and >=4.0.1
+py -3.12 -m venv .venv-stock
+py -3.12 -m venv .venv-news
+py -3.12 -m venv .venv-gold
+py -3.12 -m venv .venv-dashboard
 
-To fix this you could try to:
-1. loosen the range of package versions you've specified
-2. remove package versions to allow pip attempt to solve the dependency conflict
+Verify:
 
-ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts
+.venv-stock\Scripts\python.exe --version
+.venv-news\Scripts\python.exe --version
+.venv-gold\Scripts\python.exe --version
+.venv-dashboard\Scripts\python.exe --version
 
-[notice] A new release of pip is available: 24.0 -> 26.3
-[notice] To update, run: python.exe -m pip install --upgrade pip
+All four must report Python 3.12.x.
+
+If an environment was created with the wrong Python version, remove only that
+environment and recreate it. Example:
+
+rmdir /s /q .venv-stock
+py -3.12 -m venv .venv-stock
+
+------------------------------------------------------------
+C. INSTALL DEPENDENCIES
+------------------------------------------------------------
+
+C1. STOCK
+
+cd /d C:\Users\2000209445\Desktop\FinTel_V6_Final
+.venv-stock\Scripts\activate
+python -m pip install --upgrade pip
+pip install -r Market_ticker\requirements.txt
+deactivate
+
+C2. NEWS AND SILVER
+
+cd /d C:\Users\2000209445\Desktop\FinTel_V6_Final
+.venv-news\Scripts\activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+pip install -r silver_news\requirements.txt
+deactivate
+
+C3. GOLD
+
+cd /d C:\Users\2000209445\Desktop\FinTel_V6_Final
+.venv-gold\Scripts\activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+deactivate
+
+C4. DASHBOARD
+
+cd /d C:\Users\2000209445\Desktop\FinTel_V6_Final
+.venv-dashboard\Scripts\activate
+python -m pip install --upgrade pip
+pip install -r dashboard\req.txt
+deactivate
+
+------------------------------------------------------------
+D. CONFIGURE .ENV
+------------------------------------------------------------
+
+cd /d C:\Users\2000209445\Desktop\FinTel_V6_Final
+copy .env.v6.example .env
+notepad .env
+
+Fill in your real API and PostgreSQL credentials. Example:
+
+INDIANAPI_KEY=YOUR_API_KEY
+FINTEL_PG_DB=YOUR_EXISTING_DATABASE
+FINTEL_PG_USER=postgres
+FINTEL_PG_PASSWORD=YOUR_PASSWORD
+
+For the first run, use these settings:
+
+FINTEL_PRICE_MODE=live
+FINTEL_STOCK_POLL_SECONDS=60
+FINTEL_NEWS_BRONZE_FORMAT=delta
+
+Keep the other example settings unless there is a specific reason to change
+them. Never share your .env file or API keys publicly.
+
+------------------------------------------------------------
+E. CHECK JAVA, HADOOP AND POSTGRESQL
+------------------------------------------------------------
+
+java -version
+where java
+if exist C:\hadoop\bin\winutils.exe (echo winutils.exe FOUND) else (echo winutils.exe NOT FOUND)
+
+Discover the actual PostgreSQL Windows service name:
+
+powershell -NoProfile -Command "Get-Service *postgres*"
+
+Start PostgreSQL using its actual service name if it is not running.
+
+------------------------------------------------------------
+F. START THE PIPELINE
+------------------------------------------------------------
+
+Keep each terminal open. Start PostgreSQL first, then the following terminals.
+
+TERMINAL 1 - KAFKA
+
+cd /d C:\kafka_2.13-4.4.0
+.\bin\windows\kafka-server-start.bat .\config\server-new.properties
+
+Do NOT run kafka-storage.bat format.
+
+TERMINAL 2 - STOCK SILVER
+
+cd /d C:\Users\2000209445\Desktop\FinTel_V6_Final
+.venv-stock\Scripts\activate
+set HADOOP_HOME=C:\hadoop
+set PATH=%HADOOP_HOME%\bin;%PATH%
+python Market_ticker\silver\stock_silver.py
+
+TERMINAL 3 - STOCK PRODUCER
+
+cd /d C:\Users\2000209445\Desktop\FinTel_V6_Final
+.venv-stock\Scripts\activate
+python Market_ticker\stock_producer.py
+
+TERMINAL 4 - NEWS BRONZE DELTA SINK
+
+cd /d C:\Users\2000209445\Desktop\FinTel_V6_Final
+.venv-news\Scripts\activate
+set HADOOP_HOME=C:\hadoop
+set PATH=%HADOOP_HOME%\bin;%PATH%
+python news_bronze\spark_jobs\bronze_news_delta_sink.py
+
+TERMINAL 5 - NEWS PRODUCER
+
+cd /d C:\Users\2000209445\Desktop\FinTel_V6_Final\news_bronze
+..\.venv-news\Scripts\activate
+set PYTHONPATH=%CD%;%CD%\..
+python producers\news\news_producer.py
+
+TERMINAL 6 - NEWS SILVER
+
+cd /d C:\Users\2000209445\Desktop\FinTel_V6_Final
+.venv-news\Scripts\activate
+set FINTEL_NEWS_BRONZE_FORMAT=delta
+set HADOOP_HOME=C:\hadoop
+set PATH=%HADOOP_HOME%\bin;%PATH%
+python silver_news\src\run_silver_pipeline.py
+
+TERMINAL 7 - GOLD V6
+
+cd /d C:\Users\2000209445\Desktop\FinTel_V6_Final
+.venv-gold\Scripts\activate
+python main_v6.py
+
+TERMINAL 8 - STREAMLIT DASHBOARD
+
+cd /d C:\Users\2000209445\Desktop\FinTel_V6_Final
+.venv-dashboard\Scripts\activate
+streamlit run dashboard\app.py --server.port 8501
+
+Open:
+http://localhost:8501
+
+------------------------------------------------------------
+G. FIRST-RUN CHECKLIST
+------------------------------------------------------------
+
+[ ] All four venvs report Python 3.12.x
+[ ] Dependencies install without errors
+[ ] .env contains valid API and PostgreSQL credentials
+[ ] Java is available
+[ ] Hadoop winutils is present if required by this Spark setup
+[ ] PostgreSQL is running
+[ ] Kafka broker is running
+[ ] Stock Silver consumes stock-prices
+[ ] Stock Producer publishes stock-prices
+[ ] News Bronze Delta sink starts
+[ ] News Producer publishes news
+[ ] News Silver processes Bronze Delta data
+[ ] Gold V6 starts using main_v6.py
+[ ] Dashboard opens at http://localhost:8501
+[ ] Company search and previews work
+
+------------------------------------------------------------
+H. IMPORTANT NOTES
+------------------------------------------------------------
+
+- Start in LIVE mode first. Fresh-price frequency depends on the upstream
+  provider refresh intervals; the configured stock poll interval is 60s.
+- GBM simulation is not live market data. Test it separately after the live
+  pipeline starts successfully by setting FINTEL_PRICE_MODE=simulation.
+- The package passed static syntax/configuration checks and selected Python
+  unit tests. Full Kafka/Spark/Delta/PostgreSQL/API integration and sustained
+  runtime tests still need to be performed on your machine.
+- If a terminal errors, save its complete error text. Do not delete checkpoints
+  or data folders as a troubleshooting shortcut.
