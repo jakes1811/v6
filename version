@@ -5,3 +5,6 @@ git commit -m "Initial commit - FinTel V6"
 git branch -M main
 git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
 git push -u origin main
+
+
+git rm -r --cached --ignore-unmatch .venv-stock .venv-news .venv-gold .venv-dashboard
