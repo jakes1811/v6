@@ -1,0 +1,5 @@
+python --version
+.venv-stock\Scripts\python.exe --version
+.venv-news\Scripts\python.exe --version
+.venv-gold\Scripts\python.exe --version
+.venv-dashboard\Scripts\python.exe --version
