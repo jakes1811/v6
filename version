@@ -2,3 +2,17 @@ git remote set-url origin https://github.com/jakes1811/Fintel_v6_final.git
 git remote -v
 git branch -M main
 git push -u origin main
+
+C:\Users\2000209445\Desktop\FinTel_V6_Final>git remote set-url origin https://github.com/jakes1811/Fintel_v6_final.git
+
+C:\Users\2000209445\Desktop\FinTel_V6_Final>git remote -v
+origin  https://github.com/jakes1811/Fintel_v6_final.git (fetch)
+origin  https://github.com/jakes1811/Fintel_v6_final.git (push)
+
+C:\Users\2000209445\Desktop\FinTel_V6_Final>git branch -M main
+
+C:\Users\2000209445\Desktop\FinTel_V6_Final>git push -u origin main
+remote: Repository not found.
+fatal: repository 'https://github.com/jakes1811/Fintel_v6_final.git/' not found
+
+C:\Users\2000209445\Desktop\FinTel_V6_Final>
