@@ -1,21 +1,83 @@
-C:\Users\2000209445\Desktop\FinTel_V6_Final>dir /T:W Market_ticker\silver\stock_silver.py
- Volume in drive C has no label.
- Volume Serial Number is 8EFC-765E
 
- Directory of C:\Users\2000209445\Desktop\FinTel_V6_Final\Market_ticker\silver
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
 
-06-12-2026  19:53            13,449 stock_silver.py
-               1 File(s)         13,449 bytes
-               0 Dir(s)  343,941,541,888 bytes free
+# Virtual environments
+.venv/
+.venv-*/
+venv/
+env/
+stock_venv/
+gold_venv/
+s_venv/
 
-C:\Users\2000209445\Desktop\FinTel_V6_Final>dir /T:W news_bronze\spark_jobs\bronze_news_delta_sink.py
- Volume in drive C has no label.
- Volume Serial Number is 8EFC-765E
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
 
- Directory of C:\Users\2000209445\Desktop\FinTel_V6_Final\news_bronze\spark_jobs
+# IDE
+.vscode/
+.idea/
+*.code-workspace
 
-06-12-2026  20:00             2,184 bronze_news_delta_sink.py
-               1 File(s)          2,184 bytes
-               0 Dir(s)  343,941,447,680 bytes free
+# Spark
+spark-warehouse/
+metastore_db/
+derby.log/
+artifacts/
+logs/
+*.log
 
-C:\Users\2000209445\Desktop\FinTel_V6_Final>
+# Kafka local data
+kafka-logs/
+kraft-combined-logs/
+data/kafka/
+
+# Pipeline generated data
+**/checkpoints/
+**/checkpoint/
+**/processed_files.json
+**/processed_article_ids.json
+**/dead_letter/
+**/data/bronze/
+**/data/silver/
+**/data/gold/
+**/data/snapshots/
+**/snapshots/
+
+# Generated data files
+*.parquet
+*.delta
+*.avro
+*.orc
+*.db
+*.sqlite
+*.sqlite3
+
+# Downloaded ML models
+**/models/
+**/huggingface/
+**/.cache/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*.old
