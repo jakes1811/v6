@@ -1,12 +1,4 @@
-C:\Users\2000209445\Desktop\FinTel_V6_Final>git push -u origin main
-remote: Repository not found.
-fatal: repository 'https://github.com/YOUR_jakes1811/Fintel_v6_final.git/' not found
-
-C:\Users\2000209445\Desktop\FinTel_V6_Final>git remote add origin https://github.com/jakes1811/Fintel_v6_final.git     
-error: remote origin already exists.
-
-C:\Users\2000209445\Desktop\FinTel_V6_Final>git push -u origin main
-remote: Repository not found.
-fatal: repository 'https://github.com/YOUR_jakes1811/Fintel_v6_final.git/' not found
-
-C:\Users\2000209445\Desktop\FinTel_V6_Final>
+git remote set-url origin https://github.com/jakes1811/Fintel_v6_final.git
+git remote -v
+git branch -M main
+git push -u origin main
